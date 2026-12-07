@@ -1,8 +1,10 @@
-# @presencis/regulatory-mcp
+# @presencis/regulatory-mcp *(Archived Open Research)*
+
+> **Archived Open-Research Release:** This repository is archived in read-only mode following [Presencis Ltd](https://presencis.com/)'s transition to an independent multi-house software foundry. The bundled snapshot and stdio server remain usable offline under **Apache-2.0**, and are no longer actively maintained.
 
 [![Presencis-com/regulatory-mcp MCP server](https://glama.ai/mcp/servers/Presencis-com/regulatory-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Presencis-com/regulatory-mcp)
 
-Read-only [Model Context Protocol](https://modelcontextprotocol.io) server for the public Presencis regulatory corpus. It answers from a bundled JSON snapshot. It does not open network connections and it does not write files.
+Read-only [Model Context Protocol](https://modelcontextprotocol.io) server over a frozen regulatory metadata snapshot. It answers from bundled JSON, opens zero network connections, and writes no files.
 
 Tools:
 
@@ -11,8 +13,7 @@ Tools:
 - `find_crosswalk` — `source_id`, optional `target_id`
 - `search_compliance_qa` — `query`, optional `regulation` and `limit`
 - `map_sector_obligations` — exact `sector`
-
-Question hits cite `https://presencis.com/questions/<slug>/`.
+- `list_health_data_gateways` / `get_health_data_gateway` — 11 global health-data secondary-use gateways
 
 ## Run from a checkout
 
@@ -20,9 +21,6 @@ Node.js 22 or newer.
 
 ```bash
 npm install
-export PRESENCIS_CORPUS_ROOT=/path/to/corpus
-export CROSSWALKS_DATA=/path/to/regulatory-crosswalks/data
-npm run sync
 npm run build
 node dist/index.js
 ```
@@ -30,8 +28,6 @@ node dist/index.js
 `npm test` builds and runs the stdio JSON-RPC checks.
 
 ## Clients
-
-The same `npx` configuration works for Claude Desktop, Cursor, and Antigravity:
 
 ```json
 {
@@ -44,12 +40,11 @@ The same `npx` configuration works for Claude Desktop, Cursor, and Antigravity:
 }
 ```
 
-For a local checkout build, point `command` at `node` and `args` at the absolute path of `dist/index.js`.
+## Active Presencis Open Standards
 
-## Related Documentation
-
-- [Presencis Regulatory Corpus](https://presencis.com/regulations/) · [Compliance Q&A](https://presencis.com/questions/)
-- [Aegis Regulatory Readiness](https://presencis.com/solutions/aegis/) · [Vigil Estate Visibility](https://presencis.com/solutions/vigil/)
-- [Sovereign AI OS](https://presencis.com/solutions/sovereign-ai-os/) · [Forge Prover](https://presencis.com/solutions/forge-prover/) · [Edge Mend](https://presencis.com/solutions/edge-mend/)
+- [AI-BOM / CBOM / VSBOM Schemas (`@presencis/bom-schemas`)](https://github.com/Presencis-com/bom-schemas)
+- [Offline Post-Quantum Signature & Receipt Verifier (`@presencis/halo-verify`)](https://github.com/Presencis-com/halo-verify)
+- [Global Health Data Access Atlas](https://github.com/Presencis-com/health-data-access-atlas)
+- [Presencis Ltd — Foundry](https://presencis.com/) · [Good Actor Charter](https://presencis.com/charter/)
 
 Apache-2.0.

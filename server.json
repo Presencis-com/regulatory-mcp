@@ -3,7 +3,7 @@
   "name": "io.github.Presencis-com/regulatory-mcp",
   "description": "Read-only MCP server: 51 AI/security regulations, crosswalks & 11 global health-data AI gateways.",
   "version": "1.1.0",
-  "websiteUrl": "https://presencis.com/regulations/",
+  "websiteUrl": "https://github.com/Presencis-com/regulatory-mcp",
   "repository": {
     "url": "https://github.com/Presencis-com/regulatory-mcp",
     "source": "github"
